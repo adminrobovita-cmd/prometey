@@ -1,10 +1,32 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from './generated/prisma/client';
+import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { PrismaService } from './prisma/prisma.service';
 
 @Injectable()
 export class AppService {
-  getHello(): string {
-    return 'Hello World!';
+  constructor(private readonly prisma: PrismaService) {}
+
+  async getHealth() {
+    try {
+      await this.prisma.$queryRaw`SELECT 1`;
+
+      return {
+        status: 'ok',
+        service: 'prometey-api',
+        database: {
+          status: 'connected',
+          type: 'postgresql',
+        },
+        timestamp: new Date().toISOString(),
+      };
+    } catch (error) {
+      throw new ServiceUnavailableException({
+        status: 'error',
+        service: 'prometey-api',
+        database: {
+          status: 'disconnected',
+        },
+        timestamp: new Date().toISOString(),
+      });
+    }
   }
 }
