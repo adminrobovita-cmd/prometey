@@ -48,6 +48,7 @@ model Site {
   zones          Zone[]
 
   @@unique([organizationId, code])
+  @@unique([organizationId, id], map: "sites_organizationId_id_key")
   @@index([organizationId, isActive])
   @@map("sites")
 }
@@ -73,6 +74,7 @@ model Zone {
   site            Site              @relation(fields: [siteId], references: [id])
 
   @@unique([siteId, code])
+  @@unique([siteId, id], map: "zones_siteId_id_key")
   @@index([siteId, isActive])
   @@index([parentId])
   @@map("zones")
@@ -91,6 +93,7 @@ model HeatingCircuit {
   zone        Zone     @relation(fields: [zoneId], references: [id])
 
   @@unique([zoneId, code])
+  @@unique([zoneId, id], map: "heating_circuits_zoneId_id_key")
   @@index([zoneId, isActive])
   @@map("heating_circuits")
 }
@@ -170,6 +173,7 @@ model IntegrationConnection {
   organization    Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   site            Site?               @relation(fields: [siteId], references: [id])
 
+  @@unique([organizationId, id], map: "integration_connections_organizationId_id_key")
   @@index([organizationId, protocol, status])
   @@index([siteId])
   @@map("integration_connections")
@@ -204,6 +208,7 @@ model Device {
   rfidReader              RfidReader?
 
   @@unique([organizationId, code])
+  @@unique([organizationId, id], map: "devices_organizationId_id_key")
   @@index([organizationId, status, isActive])
   @@index([siteId, zoneId])
   @@index([zoneId, isActive])
@@ -260,6 +265,7 @@ model DeviceChannel {
   telemetry       TelemetryRecord[]
 
   @@unique([deviceId, code])
+  @@unique([organizationId, id], map: "device_channels_organizationId_id_key")
   @@index([organizationId, measurementKind, isActive])
   @@index([deviceId, isActive])
   @@map("device_channels")
