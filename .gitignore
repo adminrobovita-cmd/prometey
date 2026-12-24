@@ -38,3 +38,9 @@ apps/api/prisma/*.db-journal
 
 # Docker local data
 postgres-data/
+
+
+# mosquitto 
+mosquitto/config/passwords
+mosquitto/data/
+mosquitto/log/
