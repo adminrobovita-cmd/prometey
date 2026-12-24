@@ -1,0 +1,14 @@
+{
+    "schema_version":  "1.0",
+    "message_id":  "auth-test-000001",
+    "sent_at":  "2026-12-17T15:00:00Z",
+    "device_code":  "BOILER-CTRL-001",
+    "measurements":  [
+                         {
+                             "channel_code":  "TEMP_SUPPLY",
+                             "unit":  "°C",
+                             "quality":  "GOOD",
+                             "value":  72.5
+                         }
+                     ]
+}

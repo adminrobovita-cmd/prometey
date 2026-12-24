@@ -18,6 +18,8 @@ const ALLOWED_QUALITIES = new Set<TelemetryQuality>([
   'BAD',
 ]);
 
+const MAX_SENT_AT_SKEW_MS = 40 * 60 * 1000;
+
 @Injectable()
 export class TelemetryService {
   constructor(private readonly prisma: PrismaService) {}
@@ -194,11 +196,23 @@ export class TelemetryService {
 
     if (
       typeof input.sent_at !== 'string' ||
-      !/(Z|[+-]\d{2}:\d{2})$/i.test(input.sent_at) ||
-      Number.isNaN(Date.parse(input.sent_at))
+      !/(Z|[+-]\d{2}:\d{2})$/i.test(input.sent_at)
     ) {
       throw new BadRequestException(
         'sent_at должен быть датой ISO 8601 с часовым поясом',
+      );
+    }
+
+    const sentAt = Date.parse(input.sent_at);
+    if (Number.isNaN(sentAt)) {
+      throw new BadRequestException(
+        'sent_at должен быть датой ISO 8601 с часовым поясом',
+      );
+    }
+
+    if (Math.abs(Date.now() - sentAt) > MAX_SENT_AT_SKEW_MS) {
+      throw new BadRequestException(
+        'sent_at должен быть в пределах 40 минут от текущего времени',
       );
     }
 
