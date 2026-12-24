@@ -23,8 +23,7 @@ services:
       timeout: 5s
       retries: 5
 
-volumes:
-  prometey_postgres_data:
+
 
   mosquitto:
     image: eclipse-mosquitto:2
@@ -38,3 +37,6 @@ volumes:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
       - ./mosquitto/log:/mosquitto/log
+
+volumes:
+  prometey_postgres_data:

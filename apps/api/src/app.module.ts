@@ -3,9 +3,10 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { TelemetryModule } from './telemetry/telemetry.module';
+import { MqttModule } from './mqtt/mqtt.module';
 
 @Module({
-  imports: [PrismaModule, TelemetryModule],
+  imports: [PrismaModule, TelemetryModule, MqttModule],
   controllers: [AppController],
   providers: [AppService],
 })

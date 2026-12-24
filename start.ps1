@@ -39,11 +39,20 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host "Docker is ready!" -ForegroundColor Green
 
-# Запуск PostgreSQL
-Write-Host ""
-Write-Host "[2/4] Starting PostgreSQL..." -ForegroundColor Yellow
 
-docker compose -f "$ProjectRoot\docker-compose.yml" up -d --wait postgres
+#Запуск PostgreSQL и Mosquitto
+Write-Host ""
+Write-Host "[2/4] Starting PostgreSQL and MQTT..." -ForegroundColor Yellow
+
+docker compose -f "$ProjectRoot\docker-compose.yml" up -d --wait postgres mosquitto
+
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Database or MQTT startup failed!" -ForegroundColor Red
+    Read-Host "Press Enter to exit"
+    exit 1
+}
+
+Write-Host "PostgreSQL and Mosquitto are ready!" -ForegroundColor Green
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "PostgreSQL startup failed!" -ForegroundColor Red
