@@ -3,18 +3,14 @@ services:
     image: postgres:16-alpine
     container_name: prometey-postgres
     restart: unless-stopped
-
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-
     ports:
       - "127.0.0.1:${POSTGRES_PORT}:5432"
-
     volumes:
       - prometey_postgres_data:/var/lib/postgresql/data
-
     healthcheck:
       test:
         - CMD-SHELL
@@ -27,10 +23,9 @@ services:
     image: eclipse-mosquitto:2
     container_name: prometey-mosquitto
     restart: unless-stopped
-
+    # Доступ из локальной сети. Не пробрасывать порт 1883 из интернета.
     ports:
-      - "127.0.0.1:1883:1883"
-
+      - "1883:1883"
     volumes:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
