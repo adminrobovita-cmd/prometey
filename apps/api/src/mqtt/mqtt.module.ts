@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
-import { TelemetryModule } from '../telemetry/telemetry.module';
-import { MqttService } from './mqtt.service';
+import { PrismaModule } from '../prisma/prisma.module';
+import { MqttTelemetryController } from './mqtt-telemetry.controller';
+import { MqttTelemetryService } from './mqtt-telemetry.service';
 
 @Module({
-  imports: [TelemetryModule],
-  providers: [MqttService],
+  imports: [PrismaModule],
+  controllers: [MqttTelemetryController],
+  providers: [MqttTelemetryService],
 })
 export class MqttModule {}

@@ -3,40 +3,32 @@ services:
     image: postgres:16-alpine
     container_name: prometey-postgres
     restart: unless-stopped
-
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-
     ports:
       - "127.0.0.1:${POSTGRES_PORT}:5432"
-
     volumes:
       - prometey_postgres_data:/var/lib/postgresql/data
-
     healthcheck:
-      test:
-        - CMD-SHELL
-        - pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
-
-
 
   mosquitto:
     image: eclipse-mosquitto:2
     container_name: prometey-mosquitto
     restart: unless-stopped
-
     ports:
       - "127.0.0.1:1883:1883"
-
     volumes:
-      - ./mosquitto/config:/mosquitto/config
-      - ./mosquitto/data:/mosquitto/data
-      - ./mosquitto/log:/mosquitto/log
+      - ./mosquitto/config:/mosquitto/config:ro
+      - prometey_mosquitto_data:/mosquitto/data
+      - prometey_mosquitto_log:/mosquitto/log
 
 volumes:
   prometey_postgres_data:
+  prometey_mosquitto_data:
+  prometey_mosquitto_log:
