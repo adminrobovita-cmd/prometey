@@ -23,10 +23,6 @@ services:
       timeout: 5s
       retries: 5
 
-<<<<<<< Updated upstream
-volumes:
-  prometey_postgres_data:
-=======
   mosquitto:
     image: eclipse-mosquitto:2
     container_name: prometey-mosquitto
@@ -42,4 +38,3 @@ volumes:
 
 volumes:
   prometey_postgres_data:
->>>>>>> Stashed changes
