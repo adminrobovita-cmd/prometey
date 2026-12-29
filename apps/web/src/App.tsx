@@ -1,4 +1,4 @@
-
+import MqttLivePanel from "./MqttLivePanel";
 import {
   Activity,
   AlertTriangle,
@@ -165,7 +165,7 @@ function App() {
               <ChevronDown size={16} />
             </button>
           </div>
-
+          <MqttLivePanel />
           <section className="metrics-grid">
             <div className="metric-card">
               <div className="metric-top">

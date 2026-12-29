@@ -9,13 +9,11 @@ export class MqttTelemetryController {
   async latest(@Query('limit') limitParam?: string) {
     const parsed = Number.parseInt(limitParam ?? '100', 10);
     const take = Number.isFinite(parsed) ? Math.min(Math.max(parsed, 1), 500) : 100;
-
     const records = await this.prisma.telemetryRecord.findMany({
       take,
       orderBy: [{ receivedAt: 'desc' }, { id: 'desc' }],
       include: { channel: { include: { device: { select: { code: true, name: true } } } } },
     });
-
     return records.map((record) => ({
       id: record.id.toString(),
       device_code: record.channel.device.code,

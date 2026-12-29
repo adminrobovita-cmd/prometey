@@ -1,0 +1,5 @@
+user prometey_api
+topic read prometey/v1/devices/+/telemetry
+
+user prometey_test
+topic write prometey/v1/devices/+/telemetry
