@@ -93,9 +93,9 @@ prometey/
 - [x] Подготовлена конфигурация PostgreSQL в Docker Compose.
 - [x] Запуск PostgreSQL.
 - [x] Подключение Prisma.
-- [ ] Создание структуры базы данных.
+- [x] Создание структуры базы данных.
 - [ ] Реализация API.
-- [ ] Подключение MQTT.
+- [x] Подключение MQTT.
 - [ ] Интеграция оборудования.
 - [ ] Реализация авторизации.
 - [ ] Реализация RFID.
@@ -118,8 +118,12 @@ npm run start:dev
 
 docker compose up -d postgres
 
+Mosquitto:
+
+docker compose up -d mosquitto
+
 ## 9. Версия
 
-Текущая версия: 0.1.0
+Текущая версия: 0.3.0
 
 Среда разработки: Development
