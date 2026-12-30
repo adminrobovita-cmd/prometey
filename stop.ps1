@@ -10,7 +10,7 @@ Write-Host "======================================" -ForegroundColor Cyan
 Write-Host ""
 
 # Остановка Frontend и Backend
-Write-Host "[1/2] Stopping Frontend and Backend..." -ForegroundColor Yellow
+Write-Host "[1/3] Stopping Frontend and Backend..." -ForegroundColor Yellow
 
 foreach ($Port in @(5173, 3000)) {
 
@@ -34,7 +34,7 @@ foreach ($Port in @(5173, 3000)) {
 
 # Остановка PostgreSQL
 Write-Host ""
-Write-Host "[2/2] Stopping PostgreSQL..." -ForegroundColor Yellow
+Write-Host "[2/3] Stopping PostgreSQL..." -ForegroundColor Yellow
 
 docker compose -f "$ProjectRoot\docker-compose.yml" stop postgres
 
@@ -44,6 +44,19 @@ if ($LASTEXITCODE -eq 0) {
 else {
     Write-Host "Could not stop PostgreSQL. Check Docker Desktop." -ForegroundColor Red
 }
+
+Write-Host ""
+Write-Host "[3/3] Stopping Mosquitto..." -ForegroundColor Yellow
+
+docker compose -f "$ProjectRoot\docker-compose.yml" stop mosquitto
+
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "Mosquitto stopped successfully!" -ForegroundColor Green
+}
+else {
+    Write-Host "Could not stop Mosquitto. Check Docker Desktop." -ForegroundColor Red
+}
+
 
 Write-Host ""
 Write-Host "======================================" -ForegroundColor Green

@@ -50,8 +50,11 @@ export class MqttTelemetryService implements OnModuleInit, OnModuleDestroy {
   }
 
   async onModuleDestroy() {
-    if (this.client) await new Promise<void>((resolve) => this.client!.end(false, {}, resolve));
-  }
+    if (this.client) 
+      { 
+        await new Promise<void>((resolve) => { this.client!.end(false, {}, () => resolve)});
+      }
+}
 
   private async handleMessage(topic: string, raw: string) {
     let input: IncomingMessage;
